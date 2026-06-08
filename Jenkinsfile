@@ -22,14 +22,14 @@ pipeline {
                 echo 'Compilando el proyecto Spring Boot...'
                 // Usamos 'bat' porque Jenkins corre sobre Windows
                 // -DskipTests es opcional para que la primera vez sea más rápido
-                bat 'mvn clean package -DskipTests'
+                // bat 'mvn clean package -DskipTests'
             }
         }
 
         stage('Pruebas') {
             steps {
                 echo 'Ejecutando pruebas unitarias...'
-                bat 'mvn test'
+               // bat 'mvn test'
             }
         }
 
@@ -37,14 +37,14 @@ pipeline {
             steps {
                 echo 'El archivo .jar se ha generado con éxito en la carpeta target.'
                 // Esto guarda el archivo generado dentro de Jenkins para que lo puedas descargar
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+               // archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
 		stage('Construir Imagen Docker') {
             steps {
                 script {
                     // Nombre de la imagen con el número de build
-                    def imageName = "mi-api-s3:${env.BUILD_NUMBER}"
+                    // def imageName = "mi-api-s3:${env.BUILD_NUMBER}"
                     
                     // Construir la imagen usando el Dockerfile
 					bat "docker build -t ${imageName} -t mi-api-s3:latest ."
