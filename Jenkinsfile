@@ -40,34 +40,6 @@ pipeline {
                // archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
-		stage('Construir Imagen Docker') {
-            steps {
-                script {
-                    // Nombre de la imagen con el número de build
-                    // def imageName = "mi-api-s3:${env.BUILD_NUMBER}"
-                    
-                    // Construir la imagen usando el Dockerfile
-					bat "docker build -t ${imageName} -t mi-api-s3:latest ."
-                    // Opcional: subirla a un registry
-                    // sh "docker login -u ${DOCKER_USER} -p ${DOCKER_PASS}"
-                    // sh "docker tag ${imageName} myrepo/mi-api-s3:${env.BUILD_NUMBER}"
-                    // sh "docker push myrepo/mi-api-s3:${env.BUILD_NUMBER}"
-                }
-            }
-        }			
-		stage('Clean container') {
-			steps {
-                echo 'Clean '
-                // Esto guarda el archivo generado dentro de Jenkins para que lo puedas descargar
-               
-            }
-		}
-		stage('Run container') {
-			steps {
-                echo 'RUN '
-                // Esto guarda el archivo generado dentro de Jenkins para que lo puedas descargar               
-			}
-		}
 
 		
     }
